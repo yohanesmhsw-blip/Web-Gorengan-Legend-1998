@@ -1058,4 +1058,85 @@ footer::before{
         font-size:14px;
         border-radius:8px;
     }
+    
+}
+/* =====================================================
+   NAVIGASI HEADER — TEMA NATAL (OVERRIDE)
+   ===================================================== */
+header .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+header .navbar .nav-links{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:5px;
+    border-radius:999px;
+    background:rgba(8, 34, 24, 0.72);
+    border:1px solid rgba(255, 213, 156, 0.45);
+    box-shadow:0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+header .navbar .nav-links a,
+header .navbar .nav-links .nav-link{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:9px 18px;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:0.2px;
+    color:#f4fbf7;
+    background:transparent;
+    border:1px solid transparent;
+    transition:all 0.2s ease;
+    white-space:nowrap;
+}
+
+header .navbar .nav-links a:hover,
+header .navbar .nav-links .nav-link:hover{
+    color:#ffe8c2;
+    background:rgba(255, 255, 255, 0.14);
+    border-color:rgba(255, 213, 156, 0.35);
+    transform:translateY(-1px);
+}
+
+header .navbar .nav-links a.is-active,
+header .navbar .nav-links a.active,
+header .navbar .nav-links .nav-link.is-active{
+    color:#0d3425;
+    background:linear-gradient(135deg, #ffe7be 0%, #f5c27b 100%);
+    border-color:#fff2d6;
+    box-shadow:0 4px 14px rgba(245, 194, 123, 0.35);
+}
+
+header .navbar .nav-links a:focus-visible{
+    outline:2px solid #ffe7be;
+    outline-offset:2px;
+}
+
+@media (max-width: 800px){
+    header::after{
+        display:none;
+    }
+
+    header .navbar .nav-links{
+        width:100%;
+        justify-content:center;
+    }
+
+    header .navbar .nav-links a,
+    header .navbar .nav-links .nav-link{
+        flex:1;
+        justify-content:center;
+        padding:9px 12px;
+        font-size:12.5px;
+    }
 }
