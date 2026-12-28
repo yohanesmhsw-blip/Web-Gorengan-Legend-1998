@@ -368,3 +368,47 @@
     color:#ffe5bc;
     border:1px solid rgba(255, 213, 156, .45) !important;
 }
+
+.kasir-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:16px;
+    padding:10px 14px;
+    border-radius:14px;
+    background:#f1f8f4;
+    border:1px solid #cce2d6;
+}
+
+.kasir-badge{
+    font-size:13px;
+    font-weight:bold;
+    color:var(--brown);
+}
+
+.kasir-actions{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+/* Sembunyikan kontrol edit saat bukan Mode Kasir */
+body:not(.kasir-mode) .kasir-only,
+body:not(.kasir-mode) .bonus-box,
+body:not(.kasir-mode) .card-controls,
+body:not(.kasir-mode) .card-note,
+body:not(.kasir-mode) #exportJsonBtn,
+body:not(.kasir-mode) .file-label,
+body:not(.kasir-mode) #copyRecapBtn{
+    display:none !important;
+}
+
+/* Di Mode Pembeli, nama member tampil sebagai teks biasa (bukan input edit) */
+body:not(.kasir-mode) .card-name-input{
+    border:none;
+    background:transparent;
+    padding:0;
+    pointer-events:none;
+}

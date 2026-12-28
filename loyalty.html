@@ -32,6 +32,12 @@
 
 <main class="container loyalty-page">
     <section class="loyalty-hero box">
+        <div class="kasir-bar" id="kasirBar">
+    <span class="kasir-badge" id="kasirStatusText">👀 Mode Pembeli (Hanya Cek Kartu)</span>
+    <div class="kasir-actions">
+        <button type="button" class="btn-secondary" id="toggleKasirBtn">🔐 Masuk Mode Kasir</button>
+    </div>
+        </div>
         <div class="loyalty-hero-top">
             <div>
                 <span class="loyalty-badge">🎄 CHRISTMAS EDITION 2026 • LOYALTY CARD</span>
@@ -62,7 +68,7 @@
         </div>
     </section>
 
-    <section class="box add-member-box">
+    <section class="box add-member-box kasir-only" id="addMemberSection">
         <h2>➕ Tambah Member Baru</h2>
         <form id="addMemberForm" class="add-member-grid">
             <div class="form-group">

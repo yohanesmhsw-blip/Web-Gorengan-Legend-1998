@@ -1,3 +1,4 @@
+
 const STORAGE_KEY = "gl_christmas_loyalty_v1";
 
 const DEFAULT_MEMBERS = [
