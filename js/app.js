@@ -23,35 +23,63 @@ function tampilkanMenu(){
                 <h3>${item.nama}</h3>
                 <div class="price">${rupiah(item.harga)}</div>
                 <div class="quantity">
-                    <button onclick="kurangi(${index})">−</button>
-                    <span id="jumlah-${index}">0</span>
-                    <button onclick="tambah(${index})">+</button>
+                    <button type="button" onclick="kurangi(${index})">−</button>
+                    <input
+                        type="number"
+                        id="jumlah-${index}"
+                        class="qty-input"
+                        min="0"
+                        max="999"
+                        step="1"
+                        value="0"
+                        aria-label="Jumlah ${item.nama}"
+                        oninput="ubahJumlah(${index}, this.value)"
+                        onblur="normalisasiQty(${index}, this)"
+                    >
+                    <button type="button" onclick="tambah(${index})">+</button>
                 </div>
             </div>
         `;
     });
 }
 
+function ubahJumlah(index, nilai){
+    const bersih = String(nilai).replace(/[^\d]/g, "");
+    const angka = bersih === "" ? 0 : Math.min(999, parseInt(bersih, 10));
+
+    cart[index] = Number.isNaN(angka) ? 0 : angka;
+    updateCart(index);
+}
+
+function normalisasiQty(index, inputEl){
+    const jumlah = cart[index] || 0;
+    inputEl.value = jumlah;
+}
+
 function tambah(index){
-    cart[index]++;
+    cart[index] = Math.min(999, (cart[index] || 0) + 1);
     updateCart();
 }
 
 function kurangi(index){
-    if(cart[index] > 0){
+    if((cart[index] || 0) > 0){
         cart[index]--;
     }
     updateCart();
 }
 
-function updateCart(){
+function updateCart(skipIndex = -1){
     let total = 0;
     let html = "";
     let adaPesanan = false;
 
     menu.forEach((item, index) => {
-        const jumlah = cart[index];
-        document.getElementById(`jumlah-${index}`).innerText = jumlah;
+        const jumlah = cart[index] || 0;
+        const inputEl = document.getElementById(`jumlah-${index}`);
+
+        if(inputEl && index !== skipIndex && document.activeElement !== inputEl){
+            inputEl.value = jumlah;
+        }
 
         if(jumlah > 0){
             adaPesanan = true;
@@ -80,15 +108,21 @@ function updateFloatingCart(){
     let total = 0;
 
     Object.keys(cart).forEach(index => {
-        jumlahItem += cart[index];
-        total += cart[index] * menu[index].harga;
+        const jumlah = cart[index] || 0;
+        const item = menu[index];
+        if(!item) return;
+
+        jumlahItem += jumlah;
+        total += jumlah * item.harga;
     });
 
     document.getElementById("floatingCartCount").textContent = jumlahItem + " item";
     document.getElementById("floatingCartTotal").textContent = rupiah(total);
 
     const floatingCart = document.querySelector(".floating-cart");
-    floatingCart.classList.remove("cart-updated");
+    if(floatingCart){
+        floatingCart.classList.remove("cart-updated");
+    }
 }
 
 function scrollToCart(){
@@ -143,7 +177,7 @@ function kirimWhatsApp(){
     let total = 0;
 
     menu.forEach((item, index) => {
-        const jumlah = cart[index];
+        const jumlah = cart[index] || 0;
         if(jumlah > 0){
             const subtotal = item.harga * jumlah;
             total += subtotal;
