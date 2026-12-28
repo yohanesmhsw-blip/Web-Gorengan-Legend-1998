@@ -1,0 +1,197 @@
+body{
+    background-color:#eaf6fc;
+    background-image:
+        radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.98) 0, rgba(255,255,255,0) 32%),
+        radial-gradient(ellipse at 88% 28%, rgba(255,255,255,.88) 0, rgba(255,255,255,0) 36%),
+        linear-gradient(180deg, #a9d2ec 0%, #d5eaf7 20%, #edf7fc 48%, #ffffff 100%);
+    background-attachment:fixed;
+}
+
+.winter-glow{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    opacity:.48;
+    background-image:
+        radial-gradient(2px 2px at 12% 18%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 76% 24%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 42% 62%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 91% 78%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 23% 86%, #fff 98%, transparent);
+    background-size:320px 280px;
+    animation:iceGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes iceGlow{
+    from{opacity:.2;transform:translateY(0);}
+    to{opacity:.7;transform:translateY(-5px);}
+}
+
+.snowfall-container{
+    position:fixed;
+    inset:0;
+    z-index:900;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.snowflake{
+    position:absolute;
+    top:-35px;
+    display:block;
+    color:#fff;
+    line-height:1;
+    user-select:none;
+    text-shadow:0 0 5px #fff, 0 0 12px rgba(190,230,255,.95), 0 0 20px rgba(255,255,255,.8);
+    will-change:transform;
+    animation-name:snowFall, snowSway;
+    animation-timing-function:linear, ease-in-out;
+    animation-iteration-count:infinite, infinite;
+}
+
+@keyframes snowFall{
+    0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0;}
+    8%{opacity:var(--snow-opacity,.85);}
+    92%{opacity:var(--snow-opacity,.85);}
+    100%{transform:translate3d(var(--snow-drift,40px),110vh,0) rotate(360deg);opacity:0;}
+}
+
+@keyframes snowSway{
+    0%,100%{margin-left:-12px;}
+    50%{margin-left:12px;}
+}
+
+.snow-ground{
+    position:fixed;
+    left:-4%;
+    bottom:-3px;
+    width:108%;
+    height:112px;
+    z-index:4;
+    pointer-events:none;
+    background:
+        radial-gradient(ellipse 24% 78% at 7% 100%, #fff 0 68%, transparent 70%),
+        radial-gradient(ellipse 28% 95% at 29% 110%, #fff 0 68%, transparent 70%),
+        radial-gradient(ellipse 25% 88% at 55% 108%, #fff 0 68%, transparent 70%),
+        radial-gradient(ellipse 30% 100% at 82% 112%, #fff 0 68%, transparent 70%),
+        linear-gradient(to bottom, transparent 45%, #fff 46%);
+    filter:drop-shadow(0 -5px 9px rgba(255,255,255,.75));
+}
+
+.snow-ground::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:34px;
+    background:linear-gradient(180deg,#fff 0%,#eaf7ff 100%);
+    border-radius:55% 55% 0 0 / 38% 38% 0 0;
+}
+
+.snow-pile{
+    position:fixed;
+    bottom:0;
+    z-index:5;
+    pointer-events:none;
+    width:210px;
+    height:78px;
+    background:linear-gradient(180deg,#fff 0%,#f5fbff 70%,#e1f1fa 100%);
+    border-radius:100% 100% 0 0 / 75% 75% 0 0;
+    box-shadow:0 -7px 20px rgba(255,255,255,.85), inset 0 8px 15px rgba(220,242,255,.9);
+}
+
+.snow-pile-left{left:-75px;}
+.snow-pile-right{right:-80px;width:250px;height:95px;}
+
+.winter-mountains{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    height:190px;
+    z-index:0;
+    pointer-events:none;
+    opacity:.34;
+    background:
+        linear-gradient(135deg, transparent 49%, #fff 50% 60%, transparent 61%) 0 100%/38% 100% no-repeat,
+        linear-gradient(225deg, transparent 49%, #fff 50% 60%, transparent 61%) 20% 100%/42% 100% no-repeat,
+        linear-gradient(135deg, transparent 49%, #d8edf8 50% 62%, transparent 63%) 62% 100%/40% 85% no-repeat;
+}
+
+.hero{
+    background:
+        linear-gradient(180deg, rgba(9,42,67,.42), rgba(8,43,65,.78)),
+        radial-gradient(ellipse at 50% 0%, rgba(220,245,255,.35), transparent 60%),
+        url("../images/brand-ambassador.jpg");
+    background-size:cover;
+    background-position:center;
+    border-bottom:9px solid #fff;
+    box-shadow:0 14px 35px rgba(83,145,180,.22);
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    left:-5%;
+    bottom:-45px;
+    width:110%;
+    height:105px;
+    background:linear-gradient(180deg,#fff 0%,#f0f9ff 100%);
+    border-radius:50% 50% 0 0 / 65% 65% 0 0;
+    z-index:1;
+    pointer-events:none;
+}
+
+.hero-content{z-index:3;}
+.hero h1 span{
+    color:#d8f2ff;
+    text-shadow:0 0 16px rgba(210,240,255,.55);
+}
+
+.menu-card{
+    background:linear-gradient(145deg,#fff 0%,#f2faff 100%);
+    border-color:#d2eaf7;
+    box-shadow:0 8px 25px rgba(77,145,180,.12);
+}
+
+.menu-card:hover{
+    border-color:#9bd8f3;
+    box-shadow:0 15px 35px rgba(77,145,180,.22);
+}
+
+.menu-card::after{content:"❄️";opacity:.16;}
+.menu-image{background:#e7f5fc;border:2px solid #e5f4fb;}
+
+.box{
+    background:linear-gradient(145deg,#fff 0%,#f5fbff 100%);
+    border-color:#d7ebf5;
+    box-shadow:0 10px 30px rgba(75,139,173,.12);
+}
+
+.winter-decoration{
+    position:fixed;
+    z-index:6;
+    pointer-events:none;
+    user-select:none;
+    filter:drop-shadow(0 3px 5px rgba(70,120,150,.18));
+}
+
+.winter-tree-left{left:8px;bottom:65px;font-size:48px;animation:treeSway 5s ease-in-out infinite;}
+.winter-tree-right{right:8px;bottom:72px;font-size:58px;animation:treeSway 6s ease-in-out infinite reverse;}
+.winter-star-left{left:5%;top:38%;font-size:24px;animation:twinkle 2.2s infinite;}
+.winter-star-right{right:6%;top:58%;font-size:26px;animation:twinkle 3s infinite;}
+
+@media(max-width:600px){
+    .snow-ground{height:78px;}
+    .snow-pile{width:130px;height:48px;}
+    .snow-pile-right{width:155px;height:60px;}
+    .winter-tree-left{font-size:32px;left:0;bottom:48px;}
+    .winter-tree-right{font-size:38px;right:0;bottom:52px;}
+    .winter-mountains{height:120px;}
+}
+
+@media(prefers-reduced-motion:reduce){
+    .snowflake,.winter-glow,.winter-decoration{animation:none !important;}
+}
