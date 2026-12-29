@@ -1,5 +1,16 @@
 [
   {
+    "id": "GL-XMAS-009-891",
+    "nama": "Alayda/Riri",
+    "lokasi": "Lantai 3",
+    "stamps": 8,
+    "bonus5Claimed": true,
+    "bonus10Claimed": false,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-29"
+  },
+  {
     "id": "GL-XMAS-008-292",
     "nama": "Mercy",
     "lokasi": "Lantai 3",
