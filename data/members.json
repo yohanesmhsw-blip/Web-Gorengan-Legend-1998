@@ -1,0 +1,24 @@
+[
+  {
+    "id": "GL-XMAS-002-214",
+    "nama": "Michael 2",
+    "lokasi": "Lantai 3",
+    "stamps": 2,
+    "bonus5Claimed": false,
+    "bonus10Claimed": false,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "GL-XMAS-001-582",
+    "nama": "Michael",
+    "lokasi": "Lantai 3",
+    "stamps": 10,
+    "bonus5Claimed": true,
+    "bonus10Claimed": true,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-28"
+  }
+]

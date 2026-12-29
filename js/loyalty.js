@@ -1,30 +1,36 @@
-
 const STORAGE_KEY = "gl_christmas_loyalty_v1";
+const DRAFT_FLAG_KEY = "gl_christmas_loyalty_draft_v1";
+const KASIR_SESSION_KEY = "gl_kasir_mode_v1";
+const DATA_URL = "data/members.json";
+const KASIR_PIN = "kasir"; // Ganti PIN kasir di sini jika diperlukan
 
 const DEFAULT_MEMBERS = [
-    {
-        id: "GL-XMAS-001",
-        nama: "Budi Santoso",
-        lokasi: "Lantai 2A",
-        stamps: 5,
-        bonus5Claimed: false,
-        bonus10Claimed: false,
-        hidden: false,
-        notes: "Cap ke-5 dari transaksi QRIS",
-        updatedAt: "2026-12-28"
-    },
-    {
-        id: "GL-XMAS-002",
-        nama: "Sari Lestari",
-        lokasi: "Lantai 1",
-        stamps: 10,
-        bonus5Claimed: true,
-        bonus10Claimed: false,
-        hidden: false,
-        notes: "Siap klaim Gratis 3 Gorengan + 1 Risol",
-        updatedAt: "2026-12-28"
-    }
+    // {
+    //     id: "GL-XMAS-001",
+    //     nama: "Budi Santoso",
+    //     lokasi: "Lantai 2A",
+    //     stamps: 5,
+    //     bonus5Claimed: false,
+    //     bonus10Claimed: false,
+    //     hidden: false,
+    //     notes: "Cap ke-5 dari transaksi QRIS",
+    //     updatedAt: "2026-12-28"
+    // },
+    // {
+    //     id: "GL-XMAS-002",
+    //     nama: "Sari Lestari",
+    //     lokasi: "Lantai 1",
+    //     stamps: 10,
+    //     bonus5Claimed: true,
+    //     bonus10Claimed: false,
+    //     hidden: false,
+    //     notes: "Siap klaim Gratis 3 Gorengan + 1 Risol",
+    //     updatedAt: "2026-12-28"
+    // }
 ];
+
+let isKasirMode = sessionStorage.getItem(KASIR_SESSION_KEY) === "true";
+let members = [];
 
 function todayStr(){
     return new Date().toISOString().slice(0, 10);
@@ -44,13 +50,10 @@ function normalizeMember(m, idx){
     };
 }
 
-function loadMembers(){
+function loadLocalMembers(){
     try{
         const raw = localStorage.getItem(STORAGE_KEY);
-        if(!raw){
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_MEMBERS));
-            return DEFAULT_MEMBERS.map(normalizeMember);
-        }
+        if(!raw) return DEFAULT_MEMBERS.map(normalizeMember);
         const parsed = JSON.parse(raw);
         if(!Array.isArray(parsed)) return DEFAULT_MEMBERS.map(normalizeMember);
         return parsed.map(normalizeMember);
@@ -59,22 +62,126 @@ function loadMembers(){
     }
 }
 
-let members = loadMembers();
+async function fetchServerMembers(){
+    const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const parsed = await res.json();
+    if(!Array.isArray(parsed)) throw new Error("Format JSON tidak valid");
+    return parsed.map(normalizeMember);
+}
 
 function saveMembers(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+    localStorage.setItem(DRAFT_FLAG_KEY, "true");
     render();
 }
 
-function ensureFilterHiddenOption(){
+async function reloadFromServer(showAlert = true){
+    try{
+        members = await fetchServerMembers();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+        localStorage.removeItem(DRAFT_FLAG_KEY);
+        render();
+        if(showAlert) alert("Data berhasil disinkronkan dari data/members.json.");
+    }catch{
+        if(showAlert){
+            alert("Gagal membaca data/members.json. Pastikan website dibuka lewat Live Server atau hosting.");
+        }
+    }
+}
+
+function syncFilterHiddenOption(){
     const select = document.getElementById("filterStatus");
     if(!select) return;
-    if(![...select.options].some(opt => opt.value === "hidden")){
-        const opt = document.createElement("option");
-        opt.value = "hidden";
-        opt.textContent = "Tersembunyi (Hidden)";
-        select.appendChild(opt);
+    const existingOpt = [...select.options].find(opt => opt.value === "hidden");
+
+    if(isKasirMode){
+        if(!existingOpt){
+            const opt = document.createElement("option");
+            opt.value = "hidden";
+            opt.textContent = "Tersembunyi (Hidden)";
+            select.appendChild(opt);
+        }
+    }else{
+        if(existingOpt){
+            if(select.value === "hidden") select.value = "all";
+            existingOpt.remove();
+        }
     }
+}
+
+function applyKasirMode(shouldRender = true){
+    document.body.classList.toggle("kasir-mode", isKasirMode);
+
+    const kasirBar = document.getElementById("kasirBar");
+    const statusText = document.getElementById("kasirStatusText");
+    const actions = document.querySelector(".kasir-actions");
+
+    if(kasirBar){
+        kasirBar.style.position = "relative";
+        kasirBar.style.zIndex = "50";
+    }
+
+    if(statusText){
+        statusText.textContent = isKasirMode
+            ? "🔓 Mode Kasir Aktif (Edit → Export members.json → Upload)"
+            : "👀 Mode Pembeli (Hanya Cek Kartu)";
+    }
+
+    if(actions){
+        if(isKasirMode){
+            actions.innerHTML = `
+                <button type="button" class="btn-secondary" id="syncServerBtn">🔄 Muat dari Server</button>
+                <button type="button" class="btn-secondary" id="toggleKasirBtn">🚪 Keluar Mode Kasir</button>
+            `;
+            document.getElementById("syncServerBtn").addEventListener("click", () => {
+                if(confirm("Muat ulang data terbaru dari data/members.json? Perubahan lokal yang belum di-export akan diganti.")){
+                    reloadFromServer(true);
+                }
+            });
+            document.getElementById("toggleKasirBtn").addEventListener("click", async () => {
+                isKasirMode = false;
+                sessionStorage.removeItem(KASIR_SESSION_KEY);
+                applyKasirMode(false);
+                try{
+                    members = await fetchServerMembers();
+                }catch{
+                    members = loadLocalMembers();
+                }
+                render();
+            });
+        }else{
+            actions.innerHTML = `
+                <input type="password" id="kasirPinInput" placeholder="PIN Kasir" style="width:110px;padding:10px 12px;">
+                <button type="button" class="btn-secondary" id="toggleKasirBtn">🔐 Masuk</button>
+            `;
+            const pinInput = document.getElementById("kasirPinInput");
+            const loginBtn = document.getElementById("toggleKasirBtn");
+
+            const prosesLogin = () => {
+                if(pinInput.value.trim() === KASIR_PIN){
+                    isKasirMode = true;
+                    sessionStorage.setItem(KASIR_SESSION_KEY, "true");
+                    if(localStorage.getItem(DRAFT_FLAG_KEY) === "true"){
+                        members = loadLocalMembers();
+                    }
+                    applyKasirMode(true);
+                }else{
+                    alert("PIN Kasir salah!");
+                    pinInput.value = "";
+                    pinInput.focus();
+                }
+            };
+
+            loginBtn.addEventListener("click", prosesLogin);
+            pinInput.addEventListener("keydown", e => {
+                if(e.key === "Enter") prosesLogin();
+            });
+        }
+    }
+
+    syncFilterHiddenOption();
+    if(shouldRender) render();
 }
 
 function getMemberStatus(m){
@@ -91,16 +198,17 @@ function renderStats(){
     const ready = visibleMembers.filter(m => getMemberStatus(m) === "ready").length;
     const totalStamps = visibleMembers.reduce((sum, m) => sum + Number(m.stamps || 0), 0);
     const hiddenCount = members.filter(m => m.hidden).length;
+    const stampLabel = isKasirMode ? `Total Cap (${hiddenCount} Hidden)` : "Total Cap";
 
     document.getElementById("loyaltyStats").innerHTML = `
         <div class="stat-card"><strong>${total}</strong><span>Member Aktif</span></div>
         <div class="stat-card"><strong>${ready}</strong><span>Siap Klaim</span></div>
-        <div class="stat-card"><strong>${totalStamps}</strong><span>Total Cap (${hiddenCount} Hidden)</span></div>
+        <div class="stat-card"><strong>${totalStamps}</strong><span>${stampLabel}</span></div>
     `;
 }
 
 function render(){
-    ensureFilterHiddenOption();
+    syncFilterHiddenOption();
     renderStats();
 
     const keyword = document.getElementById("searchMember").value.trim().toLowerCase();
@@ -116,7 +224,7 @@ function render(){
         const status = getMemberStatus(m);
         let matchFilter = true;
 
-        if(filter === "hidden"){
+        if(filter === "hidden" && isKasirMode){
             matchFilter = Boolean(m.hidden);
         }else if(m.hidden){
             matchFilter = false;
@@ -160,6 +268,7 @@ function render(){
                                 class="card-name-input"
                                 value="${escapeAttr(m.nama)}"
                                 aria-label="Nama member ${escapeAttr(m.id)}"
+                                ${isKasirMode ? "" : "readonly tabindex='-1'"}
                                 onchange="updateName('${m.id}', this.value)"
                             >
                         </div>
@@ -215,6 +324,7 @@ function escapeAttr(str){
 }
 
 function updateName(id, value){
+    if(!isKasirMode) return;
     const target = members.find(m => m.id === id);
     if(!target) return;
     const bersih = String(value || "").trim();
@@ -229,6 +339,7 @@ function updateName(id, value){
 }
 
 function toggleHidden(id){
+    if(!isKasirMode) return;
     const target = members.find(m => m.id === id);
     if(!target) return;
     target.hidden = !target.hidden;
@@ -237,6 +348,7 @@ function toggleHidden(id){
 }
 
 function stepStamp(id, delta){
+    if(!isKasirMode) return;
     const target = members.find(m => m.id === id);
     if(!target) return;
     target.stamps = Math.max(0, Math.min(10, Number(target.stamps || 0) + delta));
@@ -245,6 +357,7 @@ function stepStamp(id, delta){
 }
 
 function toggleBonus(id, field, checked){
+    if(!isKasirMode) return;
     const target = members.find(m => m.id === id);
     if(!target) return;
     target[field] = Boolean(checked);
@@ -253,6 +366,7 @@ function toggleBonus(id, field, checked){
 }
 
 function updateNote(id, value){
+    if(!isKasirMode) return;
     const target = members.find(m => m.id === id);
     if(!target) return;
     target.notes = value.trim();
@@ -261,6 +375,7 @@ function updateNote(id, value){
 }
 
 function resetCard(id){
+    if(!isKasirMode) return;
     const target = members.find(m => m.id === id);
     if(!target) return;
     if(!confirm(`Reset kartu loyalty ${target.nama} ke 0 cap & belum klaim?`)) return;
@@ -272,6 +387,7 @@ function resetCard(id){
 }
 
 function deleteMember(id){
+    if(!isKasirMode) return;
     const target = members.find(m => m.id === id);
     if(!target) return;
     if(!confirm(`Hapus member ${target.nama}?`)) return;
@@ -281,6 +397,7 @@ function deleteMember(id){
 
 document.getElementById("addMemberForm").addEventListener("submit", e => {
     e.preventDefault();
+    if(!isKasirMode) return;
     const nama = document.getElementById("newNama").value.trim();
     const lokasi = document.getElementById("newLokasi").value;
     const stamps = Math.max(0, Math.min(10, parseInt(document.getElementById("newStamps").value, 10) || 0));
@@ -308,16 +425,19 @@ document.getElementById("searchMember").addEventListener("input", render);
 document.getElementById("filterStatus").addEventListener("change", render);
 
 document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    if(!isKasirMode) return;
     const blob = new Blob([JSON.stringify(members, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `loyalty-gorengan-legend-${todayStr()}.json`;
+    a.download = "members.json";
     a.click();
     URL.revokeObjectURL(url);
+    alert("File members.json berhasil diunduh!\n\nLangkah selanjutnya:\nTimpa file data/members.json dengan file ini, lalu upload/push ke hosting Anda agar semua pembeli melihat data terbaru.");
 });
 
 document.getElementById("importJsonInput").addEventListener("change", async e => {
+    if(!isKasirMode) return;
     const file = e.target.files?.[0];
     if(!file) return;
     try{
@@ -334,6 +454,7 @@ document.getElementById("importJsonInput").addEventListener("change", async e =>
 });
 
 document.getElementById("copyRecapBtn").addEventListener("click", () => {
+    if(!isKasirMode) return;
     const recapMembers = members.filter(m => !m.hidden);
     if(recapMembers.length === 0){
         alert("Tidak ada member aktif untuk direkap.");
@@ -350,4 +471,24 @@ document.getElementById("copyRecapBtn").addEventListener("click", () => {
         .catch(() => alert("Gagal menyalin rekap."));
 });
 
-render();
+async function initLoyalty(){
+    applyKasirMode(false);
+
+    const hasLocalDraft = isKasirMode && localStorage.getItem(DRAFT_FLAG_KEY) === "true";
+    if(hasLocalDraft){
+        members = loadLocalMembers();
+        render();
+        return;
+    }
+
+    try{
+        members = await fetchServerMembers();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+    }catch{
+        members = loadLocalMembers();
+    }
+
+    render();
+}
+
+initLoyalty();
