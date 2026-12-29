@@ -249,7 +249,7 @@ function tutupModalStok(){
 
 function bukaLinkGoFood(e){
     e.preventDefault();
-    const url = "https://gofood.link/a/QjQQ4Ks";
+    const url = "https://gofood.co.id/pontianak/restaurant/gorengan-legend-1998-pontianak-kota-1dd54309-586c-48f7-bd66-08332c75e84f";
     const tabBaru = window.open(url, "_blank", "noopener,noreferrer");
 
     if(!tabBaru){

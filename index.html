@@ -6,6 +6,307 @@
 <title>Gorengan Legend 1998 🎄 Christmas Edition</title>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/winter.css">
+
+<!-- PENGAMAN KLIK FLOATING DOCK & STYLE POP-UP CEK STOK -->
+<style>
+    .floating-dock{
+        z-index: 99999 !important;
+        pointer-events: auto !important;
+    }
+    .floating-stock-btn{
+        text-decoration: none !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+    }
+
+    /* === KHUSUS POP-UP CEK STOK (#stockModal) === */
+    #stockModal{
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 2147483647 !important;
+        display: none;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 20px !important;
+        margin: 0 !important;
+        background: rgba(7, 29, 21, 0.72) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        box-sizing: border-box !important;
+        overflow-y: auto !important;
+        pointer-events: auto !important;
+    }
+    #stockModal.is-open{
+        display: flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    #stockModal .stock-modal-box{
+        position: relative !important;
+        z-index: 2 !important;
+        width: 100% !important;
+        max-width: 410px !important;
+        max-height: calc(100vh - 40px) !important;
+        margin: auto !important;
+        padding: 36px 28px 24px !important;
+        background: linear-gradient(180deg, #ffffff 0%, #f4fbf6 100%) !important;
+        border: 1.5px solid #cde3d5 !important;
+        border-radius: 26px !important;
+        text-align: center !important;
+        box-shadow: 0 26px 64px rgba(4, 20, 14, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.75) inset !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        pointer-events: auto !important;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+        color: #0d3b27 !important;
+        animation: glStockModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    #stockModal .stock-modal-box::before{
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 6px !important;
+        background: linear-gradient(90deg, #114b32 0%, #00aa13 40%, #f5c26b 70%, #c93645 100%) !important;
+    }
+
+    @keyframes glStockModalIn{
+        from{
+            opacity: 0;
+            transform: translateY(14px) scale(0.94);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    #stockModal .stock-modal-close{
+        position: absolute !important;
+        top: 16px !important;
+        right: 16px !important;
+        z-index: 5 !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 1px solid #d4e5da !important;
+        border-radius: 50% !important;
+        background: #edf5f0 !important;
+        color: #134e35 !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 22px !important;
+        font-weight: 500 !important;
+        line-height: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        float: none !important;
+        box-shadow: none !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+    }
+    #stockModal .stock-modal-close:hover{
+        background: #c93645 !important;
+        border-color: #c93645 !important;
+        color: #ffffff !important;
+        transform: rotate(90deg) !important;
+    }
+
+    #stockModal .stock-modal-icon{
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        width: 78px !important;
+        height: 78px !important;
+        margin: 0 auto 14px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #e7f6ec 0%, #fff2d6 100%) !important;
+        border: 2px solid #cbe2d3 !important;
+        box-shadow: 0 8px 20px rgba(19, 78, 53, 0.12) !important;
+        font-size: 26px !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+    }
+
+    #stockModal .stock-modal-badge{
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        margin: 0 auto 12px !important;
+        padding: 5px 12px !important;
+        border-radius: 999px !important;
+        background: #e6f7eb !important;
+        border: 1px solid #bbe5c7 !important;
+        color: #0b7a24 !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.4px !important;
+        text-transform: uppercase !important;
+        line-height: 1.2 !important;
+    }
+    #stockModal .stock-modal-dot{
+        width: 8px !important;
+        height: 8px !important;
+        border-radius: 50% !important;
+        background: #00aa13 !important;
+        flex-shrink: 0 !important;
+        animation: glStockDotPulse 1.8s infinite !important;
+    }
+    @keyframes glStockDotPulse{
+        0%{box-shadow: 0 0 0 0 rgba(0, 170, 19, 0.55);}
+        70%{box-shadow: 0 0 0 6px rgba(0, 170, 19, 0);}
+        100%{box-shadow: 0 0 0 0 rgba(0, 170, 19, 0);}
+    }
+
+    #stockModal #stockModalTitle{
+        margin: 0 0 8px !important;
+        padding: 0 !important;
+        color: #0d3b27 !important;
+        font-size: 22px !important;
+        font-weight: 800 !important;
+        line-height: 1.3 !important;
+        letter-spacing: -0.2px !important;
+        text-shadow: none !important;
+    }
+
+    #stockModal .stock-modal-desc{
+        margin: 0 0 16px !important;
+        padding: 0 4px !important;
+        color: #4f6358 !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        line-height: 1.6 !important;
+        text-shadow: none !important;
+    }
+
+    #stockModal .stock-modal-note{
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        margin: 0 0 22px !important;
+        padding: 10px 14px !important;
+        border-radius: 12px !important;
+        background: #eff7f2 !important;
+        border: 1px dashed #bdd7c6 !important;
+        color: #1c533a !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        line-height: 1.4 !important;
+    }
+
+    #stockModal .stock-modal-actions{
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #stockModal .stock-gofood-btn,
+    #stockModal .stock-gofood-btn:link,
+    #stockModal .stock-gofood-btn:visited{
+        position: relative !important;
+        z-index: 3 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 14px 20px !important;
+        border: none !important;
+        border-radius: 14px !important;
+        background: linear-gradient(135deg, #00b115 0%, #00820e 100%) !important;
+        color: #ffffff !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0 !important;
+        text-decoration: none !important;
+        text-transform: none !important;
+        box-shadow: 0 10px 22px rgba(0, 170, 19, 0.28) !important;
+        box-sizing: border-box !important;
+        float: none !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+    }
+    #stockModal .stock-gofood-btn:hover{
+        filter: brightness(1.06) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 14px 26px rgba(0, 170, 19, 0.36) !important;
+        color: #ffffff !important;
+    }
+    #stockModal .stock-gofood-btn:active{
+        transform: scale(0.98) !important;
+        color: #ffffff !important;
+    }
+
+    #stockModal .stock-cancel-btn{
+        position: relative !important;
+        z-index: 3 !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 12px 20px !important;
+        border: 1px solid #d2e2d7 !important;
+        border-radius: 14px !important;
+        background: #eef5f0 !important;
+        color: #154a33 !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        text-transform: none !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        float: none !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        transition: background 0.2s ease !important;
+    }
+    #stockModal .stock-cancel-btn:hover{
+        background: #dfeee4 !important;
+    }
+
+    #stockModal .stock-modal-hint{
+        display: block !important;
+        margin: 12px 0 0 !important;
+        color: #708579 !important;
+        font-size: 11.5px !important;
+        font-weight: 500 !important;
+        line-height: 1.3 !important;
+    }
+
+    @media (max-width: 480px){
+        #stockModal .stock-modal-box{
+            padding: 32px 20px 22px !important;
+            border-radius: 22px !important;
+        }
+        #stockModal .stock-modal-icon{
+            width: 70px !important;
+            height: 70px !important;
+            font-size: 22px !important;
+        }
+        #stockModal #stockModalTitle{
+            font-size: 20px !important;
+        }
+    }
+</style>
 </head>
 <body>
 
@@ -216,12 +517,25 @@
 <div class="stock-modal-overlay" id="stockModal" aria-hidden="true">
     <div class="stock-modal-box" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
         <button type="button" class="stock-modal-close" onclick="tutupModalStok()" aria-label="Tutup">&times;</button>
-        <div class="stock-modal-icon">📦🎄</div>
+
+        <div class="stock-modal-icon" aria-hidden="true">📦🎄</div>
+        <div>
+            <span class="stock-modal-badge">
+                <span class="stock-modal-dot" aria-hidden="true"></span>
+                Cek Stok Real-Time • GoFood
+            </span>
+        </div>
+
         <h3 id="stockModalTitle">Cek Ketersediaan Stok</h3>
-        <p>
-            Ingin memastikan gorengan favoritmu masih tersedia saat ini?
-            Kamu bisa mengecek ketersediaan stok terbaru secara langsung melalui halaman GoFood kami.
+        <p class="stock-modal-desc">
+            Pastikan gorengan favoritmu masih tersedia saat ini sebelum memesan melalui WhatsApp.
         </p>
+
+        <div class="stock-modal-note">
+            <span>📍</span>
+            <span>Gorengan Legend 1998 • Pontianak Kota</span>
+        </div>
+
         <div class="stock-modal-actions">
             <a
                 href="https://gofood.co.id/pontianak/restaurant/gorengan-legend-1998-pontianak-kota-1dd54309-586c-48f7-bd66-08332c75e84f"
@@ -229,10 +543,12 @@
                 rel="noopener noreferrer"
                 class="stock-gofood-btn"
             >
-                🛵 Cek Stok di GoFood
+                🛵 Buka Halaman GoFood ↗
             </a>
             <button type="button" class="stock-cancel-btn" onclick="tutupModalStok()">Tutup</button>
         </div>
+
+        <span class="stock-modal-hint">Halaman GoFood akan terbuka di tab baru</span>
     </div>
 </div>
 
@@ -251,5 +567,29 @@
 <script src="js/menu-data.js"></script>
 <script src="js/snow.js"></script>
 <script src="js/app.js"></script>
+<script>
+    if (typeof bukaModalStok !== "function") {
+        window.bukaModalStok = function () {
+            const modal = document.getElementById("stockModal");
+            if (!modal) return;
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+        };
+    }
+    if (typeof tutupModalStok !== "function") {
+        window.tutupModalStok = function () {
+            const modal = document.getElementById("stockModal");
+            if (!modal) return;
+            modal.classList.remove("is-open");
+            modal.setAttribute("aria-hidden", "true");
+        };
+        document.getElementById("stockModal")?.addEventListener("click", function (e) {
+            if (e.target.id === "stockModal") tutupModalStok();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") tutupModalStok();
+        });
+    }
+</script>
 </body>
 </html>
