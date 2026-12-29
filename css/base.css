@@ -1140,3 +1140,136 @@ header .navbar .nav-links a:focus-visible{
         font-size:12.5px;
     }
 }
+
+/* =====================================================
+   FLOATING DOCK (TOMBOL CEK STOK DI SAMPING CART)
+   ===================================================== */
+.floating-dock{
+    position:fixed;
+    bottom:22px;
+    right:24px;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+/* Reset posisi floating-cart agar mengikuti floating-dock */
+.floating-dock .floating-cart{
+    position:relative;
+    bottom:auto;
+    right:auto;
+}
+
+/* Bentuk berbeda: Kapsul Merah Natal + Garis Emas + Efek Live */
+.floating-stock-btn{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    height:66px;
+    padding:0 20px 0 16px;
+    border-radius:999px;
+    border:2px solid #ffd59c;
+    background:linear-gradient(135deg, #c93645 0%, #9b1b2b 100%);
+    color:#ffffff;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(201, 54, 69, .38);
+    transition:transform .25s ease, box-shadow .25s ease;
+    white-space:nowrap;
+}
+
+.floating-stock-btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 14px 32px rgba(201, 54, 69, .48);
+}
+
+.floating-stock-btn:active{
+    transform:scale(.97);
+}
+
+.stock-live-dot{
+    position:absolute;
+    top:6px;
+    left:12px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#4ade80;
+    box-shadow:0 0 0 0 rgba(74, 222, 128, .8);
+    animation:stockPulse 1.8s infinite;
+}
+
+@keyframes stockPulse{
+    0%{box-shadow:0 0 0 0 rgba(74, 222, 128, .85);}
+    70%{box-shadow:0 0 0 9px rgba(74, 222, 128, 0);}
+    100%{box-shadow:0 0 0 0 rgba(74, 222, 128, 0);}
+}
+
+.floating-stock-icon{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:rgba(255, 255, 255, .18);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+    flex-shrink:0;
+}
+
+.floating-stock-text{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    line-height:1.2;
+}
+
+.floating-stock-text small{
+    font-size:10.5px;
+    color:#ffe5bc;
+    font-weight:bold;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+}
+
+.floating-stock-text strong{
+    font-size:14px;
+    color:#ffffff;
+}
+
+/* Responsif untuk layar HP agar muat berdampingan */
+@media(max-width:800px){
+    .floating-dock{
+        right:12px;
+        left:12px;
+        bottom:14px;
+        justify-content:flex-end;
+        gap:8px;
+    }
+
+    .floating-stock-btn{
+        height:58px;
+        padding:0 14px 0 10px;
+        gap:8px;
+    }
+
+    .floating-stock-icon{
+        width:32px;
+        height:32px;
+        font-size:16px;
+    }
+
+    .floating-stock-text small{
+        font-size:9.5px;
+    }
+
+    .floating-stock-text strong{
+        font-size:12.5px;
+    }
+
+    .floating-dock .floating-cart{
+        min-width:165px;
+        padding:10px 12px;
+    }
+}

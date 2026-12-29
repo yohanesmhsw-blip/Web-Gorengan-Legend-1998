@@ -191,14 +191,49 @@
 
 <div class="christmas-divider"><span>❄️ ✦ 🎄 ✦ ⭐ ✦ 🎁 ✦ ❄️</span></div>
 
-<!-- FLOATING CART -->
-<div class="floating-cart" onclick="scrollToCart()">
-    <div class="floating-cart-icon">🛒</div>
-    <div class="floating-cart-info">
-        <span id="floatingCartCount">0 item</span>
-        <strong id="floatingCartTotal">Rp0</strong>
+<!-- FLOATING DOCK (CEK STOK + KERANJANG) -->
+<div class="floating-dock">
+    <button type="button" class="floating-stock-btn" onclick="bukaModalStok()">
+        <span class="stock-live-dot" aria-hidden="true"></span>
+        <span class="floating-stock-icon">📦</span>
+        <span class="floating-stock-text">
+            <small>GoFood</small>
+            <strong>Cek Stok</strong>
+        </span>
+    </button>
+
+    <div class="floating-cart" onclick="scrollToCart()">
+        <div class="floating-cart-icon">🛒</div>
+        <div class="floating-cart-info">
+            <span id="floatingCartCount">0 item</span>
+            <strong id="floatingCartTotal">Rp0</strong>
+        </div>
+        <div class="floating-cart-arrow">→</div>
     </div>
-    <div class="floating-cart-arrow">→</div>
+</div>
+
+<!-- POP-UP CEK STOK -->
+<div class="stock-modal-overlay" id="stockModal" aria-hidden="true">
+    <div class="stock-modal-box" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+        <button type="button" class="stock-modal-close" onclick="tutupModalStok()" aria-label="Tutup">&times;</button>
+        <div class="stock-modal-icon">📦🎄</div>
+        <h3 id="stockModalTitle">Cek Ketersediaan Stok</h3>
+        <p>
+            Ingin memastikan gorengan favoritmu masih tersedia saat ini?
+            Kamu bisa mengecek ketersediaan stok terbaru secara langsung melalui halaman GoFood kami.
+        </p>
+        <div class="stock-modal-actions">
+            <a
+                href="https://gofood.co.id/pontianak/restaurant/gorengan-legend-1998-pontianak-kota-1dd54309-586c-48f7-bd66-08332c75e84f"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="stock-gofood-btn"
+            >
+                🛵 Cek Stok di GoFood
+            </a>
+            <button type="button" class="stock-cancel-btn" onclick="tutupModalStok()">Tutup</button>
+        </div>
+    </div>
 </div>
 
 <!-- FOOTER -->

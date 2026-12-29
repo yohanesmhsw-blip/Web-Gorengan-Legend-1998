@@ -233,6 +233,40 @@ ${daftarPesanan.join("\n")}
         });
 }
 
+function bukaModalStok(){
+    const modal = document.getElementById("stockModal");
+    if(!modal) return;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function tutupModalStok(){
+    const modal = document.getElementById("stockModal");
+    if(!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+function bukaLinkGoFood(e){
+    e.preventDefault();
+    const url = "https://gofood.link/a/QjQQ4Ks";
+    const tabBaru = window.open(url, "_blank", "noopener,noreferrer");
+
+    if(!tabBaru){
+        window.location.href = url;
+    }
+
+    setTimeout(tutupModalStok, 150);
+}
+
+document.getElementById("stockModal")?.addEventListener("click", e => {
+    if(e.target.id === "stockModal") tutupModalStok();
+});
+
+document.addEventListener("keydown", e => {
+    if(e.key === "Escape") tutupModalStok();
+});
+
 tampilkanMenu();
 updateCart();
 tanggalSekarang();
