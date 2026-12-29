@@ -1,9 +1,64 @@
 [
   {
-    "id": "GL-XMAS-003-888",
-    "nama": "Alayda/Riri",
+    "id": "GL-XMAS-008-292",
+    "nama": "Mercy",
+    "lokasi": "Lantai 3",
+    "stamps": 0,
+    "bonus5Claimed": false,
+    "bonus10Claimed": false,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "GL-XMAS-007-338",
+    "nama": "Velisca",
+    "lokasi": "Lantai 3",
+    "stamps": 5,
+    "bonus5Claimed": true,
+    "bonus10Claimed": false,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "GL-XMAS-006-506",
+    "nama": "Vero Lim",
+    "lokasi": "Lantai 3",
+    "stamps": 1,
+    "bonus5Claimed": false,
+    "bonus10Claimed": false,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "GL-XMAS-005-809",
+    "nama": "Jufen",
     "lokasi": "Lantai 3",
     "stamps": 8,
+    "bonus5Claimed": true,
+    "bonus10Claimed": false,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "GL-XMAS-004-319",
+    "nama": "Angelen",
+    "lokasi": "Lantai 3",
+    "stamps": 8,
+    "bonus5Claimed": true,
+    "bonus10Claimed": false,
+    "hidden": false,
+    "notes": "",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "GL-XMAS-003-487",
+    "nama": "Murni",
+    "lokasi": "Lantai 3",
+    "stamps": 6,
     "bonus5Claimed": true,
     "bonus10Claimed": false,
     "hidden": false,
